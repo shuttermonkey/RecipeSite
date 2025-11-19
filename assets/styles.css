@@ -1,0 +1,333 @@
+body {
+  font-family: 'Helvetica Neue', sans-serif;
+  background: #fafafa;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: auto;
+  color: #25282b;
+}
+
+h2 {
+  text-transform: uppercase;
+  font-size: 1.2em;
+  padding: 0rem 0rem;
+  color: #13006a;
+}
+
+#info ul,
+#steps ul {
+  list-style: none;
+  padding: 0;
+}
+
+#info,
+#ingredients,
+#steps,
+#notes {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0rem 2rem;
+  background: #d3d3d377;
+  border: 1px solid #a3a3a3;
+  border-radius: 10px;
+}
+
+.polaroid-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2em;
+}
+
+.polaroid-card {
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  width: 220px;
+  /* Fixed width */
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+}
+
+.hero-image-card {
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  max-width: 1000px;
+  /* Fixed width */
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+}
+
+.hero-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-content {
+  max-width: 1000px;
+}
+
+.polaroid-card:hover {
+  transform: scale(1.05);
+}
+
+.polaroid-card a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.polaroid-photo {
+  flex-grow: 1;
+  position: relative;
+  overflow: hidden;
+  background: #e0e0e0;
+}
+
+/* Smaller badge in the top-right corner */
+.polaroid-photo>img.badge-overlay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px !important;
+  height: auto !important;
+  display: block;
+  z-index: 10;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+
+.hero-image {
+  aspect-ratio: 8 / 2;
+  overflow: hidden;
+  flex-grow: 1;
+  position: relative;
+  background: #e0e0e0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-photo img:not(.badge-overlay) {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+  aspect-ratio: 2 / 3;
+}
+
+.polaroid-caption {
+  background: white;
+  text-align: center;
+  font-size: 0.95rem;
+  padding: 0.8rem 0.5rem 1rem;
+  border-top: 1px solid #eee;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  border-radius: 6px;
+}
+
+.topbar-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topbar-actions input[type="text"] {
+  padding: 0.4rem 0.7rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.filter-button {
+  font-size: 1.2rem;
+  padding: 0.4rem 0.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.filter-button:hover {
+  background: #f0f0f0;
+}
+
+#back {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+  font-style: normal;
+}
+
+#back a {
+  display: inline-flex;
+  /* keeps everything inline */
+  align-items: center;
+  /* vertical alignment */
+  text-decoration: none;
+  /* optional: remove underline */
+  color: rgb(151, 12, 12);
+}
+
+#back svg {
+  display: flex;
+  width: 24px;
+  color: rgb(151, 12, 12);
+}
+
+#back svg:hover {
+  color: black;
+}
+
+/* all other text */
+p,
+ul,
+ol {
+  font-size: 1rem;
+  line-height: 1.3rem;
+}
+
+p::first-letter,
+#ingredients li::first-letter,
+#steps li::first-letter,
+#notes li::first-letter,
+#time::first-letter,
+#makes::first-letter {
+  text-transform: uppercase;
+}
+
+/* ===================== Responsive Tweaks ===================== */
+
+/* Better base typography that scales slightly with viewport */
+html {
+  font-size: 16px;
+}
+
+body {
+  font-size: clamp(16px, 1.1vw + 12px, 18px);
+}
+
+/* Make captions and inputs a bit larger */
+.polaroid-caption {
+  font-size: clamp(0.98rem, 0.7vw + 0.6rem, 1.05rem);
+}
+
+.topbar-actions input[type="text"] {
+  font-size: 1rem;
+  padding: 0.55rem 0.8rem;
+}
+
+/* Reduce overall page padding on narrower screens */
+@media (max-width: 1024px) {
+  body {
+    padding: 1rem;
+  }
+
+  .polaroid-grid {
+    gap: 1.5em;
+  }
+}
+
+/* Tablet: prefer two cards per row when space is limited */
+@media (max-width: 900px) {
+  .polaroid-card {
+    width: calc(50% - 1rem);
+  }
+}
+
+/* Large phones / small tablets: force two columns with comfortable text */
+@media (max-width: 700px) {
+
+  /* Make grid gaps tighter and cards wider to achieve 2-up layout */
+  .polaroid-grid {
+    gap: 1rem;
+  }
+
+  .polaroid-card {
+    width: calc(50% - 1rem);
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .topbar-title {
+    font-size: 1.3rem;
+  }
+
+  .topbar-actions {
+    width: 100%;
+  }
+
+  .topbar-actions input[type="text"] {
+    width: 100%;
+  }
+}
+
+/* Small phones: single column cards */
+@media (max-width: 360px) {
+  .polaroid-card {
+    width: 100%;
+  }
+
+  .polaroid-grid {
+    gap: 0.8rem;
+  }
+
+  .polaroid-caption {
+    font-size: 1.05rem;
+  }
+}
+
+/* Ensure hero blocks scale nicely on mobile */
+@media (max-width: 700px) {
+  .hero-image-card {
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .recipe-content {
+    max-width: 100%;
+  }
+}
+
+/* Keep badge small on mobile so it doesn't cover content */
+@media (max-width: 700px) {
+  .polaroid-photo>img.badge-overlay {
+    width: 60px !important;
+    top: 6px;
+    right: 6px;
+  }
+}
